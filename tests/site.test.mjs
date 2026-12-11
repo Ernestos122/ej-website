@@ -89,3 +89,28 @@ test('each post page stands alone with layout, placeholder badge and a way home'
     assert.ok(page.includes('href="/"'), `${id}: no link home`);
   }
 });
+
+test('share card and head meta', () => {
+  const h = home();
+  for (const needle of [
+    'property="og:title"',
+    'property="og:description"',
+    'property="og:type"',
+    'property="og:image" content="https://www.ernestojaramillo.cl/og.png"',
+    '<meta name="description"',
+    'rel="icon" type="image/svg+xml" href="/favicon.svg"',
+    'rel="canonical" href="https://www.ernestojaramillo.cl/"',
+  ]) assert.ok(h.includes(needle), `missing ${needle}`);
+});
+
+test('og.png is a 1200x630 PNG', () => {
+  const png = readFileSync(new URL('og.png', DIST));
+  assert.equal(png.subarray(1, 4).toString(), 'PNG');
+  assert.equal(png.readUInt32BE(16), 1200);
+  assert.equal(png.readUInt32BE(20), 630);
+});
+
+test('sitemap lists the home page', () => {
+  read('sitemap-index.xml');
+  assert.ok(read('sitemap-0.xml').includes('<loc>https://www.ernestojaramillo.cl/</loc>'));
+});
