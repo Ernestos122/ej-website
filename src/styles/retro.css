@@ -99,7 +99,7 @@ h2 {
 .project a { color: #0000ee; }
 .project a:visited { color: #551a8b; }
 .project p { margin: .25rem 0 0; }
-.star { color: #cc0000; }
+.star { color: #990000; } /* 4.9:1 on silver */
 .badge { padding: 0 .3em; background: #ffff00; color: #000; border: 2px dashed #000; font-size: .9rem; }
 
 footer { margin: 2rem auto; text-align: center; font-size: .95rem; }
@@ -122,6 +122,6 @@ footer { margin: 2rem auto; text-align: center; font-size: .95rem; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; }
-  .banner { text-align: center; }
+  .banner { text-align: center; white-space: normal; }
   .banner span { padding-left: 0; }
 }
