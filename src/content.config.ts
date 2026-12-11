@@ -1,5 +1,5 @@
 import { defineCollection } from 'astro:content';
-import { file } from 'astro/loaders';
+import { file, glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 const projects = defineCollection({
@@ -15,4 +15,13 @@ const projects = defineCollection({
   }),
 });
 
-export const collections = { projects };
+const mentalSpace = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/mental-space' }),
+  schema: z.object({
+    title: z.string(),
+    date: z.coerce.date(),
+    placeholder: z.boolean().default(false),
+  }),
+});
+
+export const collections = { projects, mentalSpace };

@@ -65,3 +65,27 @@ test('ships no client JavaScript', () => {
 test('animations respect reduced motion', () => {
   assert.ok(allCss().includes('prefers-reduced-motion'));
 });
+
+// Mental-space example posts, newest first (literal ids = file names).
+const POSTS = ['why-i-design-wargames', 'painting-table', 'proud-miniature'];
+const section = (html, id) => html.slice(html.indexOf(`id="${id}"`), html.indexOf('</section>', html.indexOf(`id="${id}"`)));
+
+test('about me is a visible placeholder', () => {
+  assert.ok(section(home(), 'me').includes('PLACEHOLDER'));
+});
+
+test('home lists mental-space posts newest first', () => {
+  const mind = section(home(), 'mind');
+  const at = POSTS.map((id) => mind.indexOf(`href="/mental-space/${id}/"`));
+  assert.ok(at.every((i) => i >= 0), `missing post link: ${at}`);
+  assert.deepEqual([...at].sort((a, b) => a - b), at);
+});
+
+test('each post page stands alone with layout, placeholder badge and a way home', () => {
+  for (const id of POSTS) {
+    const page = read(`mental-space/${id}/index.html`);
+    assert.ok(page.includes('PLACEHOLDER'), `${id}: no placeholder mark`);
+    assert.ok(page.includes('WELCOME 2 ERNESTO'), `${id}: no layout`);
+    assert.ok(page.includes('href="/"'), `${id}: no link home`);
+  }
+});

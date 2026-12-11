@@ -1,0 +1,25 @@
+---
+import { getCollection, render } from 'astro:content';
+import Retro from '../../layouts/Retro.astro';
+import { formatDate } from '../../dates';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('mentalSpace');
+  return posts.map((post) => ({ params: { id: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+
+<Retro title={`${post.data.title} | Ernesto's Corner of the Web`} description={post.data.title}>
+  <section>
+    <h2>🧠 {post.data.title}</h2>
+    <p>
+      <time datetime={post.data.date.toISOString().slice(0, 10)}>{formatDate(post.data.date)}</time>
+      {post.data.placeholder && <>{' '}<span class="badge">📝 PLACEHOLDER</span></>}
+    </p>
+    <Content />
+    <p><a href="/#mind">« back to the mental space</a></p>
+  </section>
+</Retro>

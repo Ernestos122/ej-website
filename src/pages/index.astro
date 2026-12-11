@@ -2,6 +2,8 @@
 import { getCollection } from 'astro:content';
 import Retro from '../layouts/Retro.astro';
 import ProjectCard from '../components/ProjectCard.astro';
+import { Content as About } from '../content/about.md';
+import { formatDate } from '../dates';
 
 // Starred first, offline last, then by name.
 const projects = (await getCollection('projects'))
@@ -12,6 +14,8 @@ const projects = (await getCollection('projects'))
   );
 const wargames = projects.filter((p) => p.section === 'wargames');
 const other = projects.filter((p) => p.section === 'other');
+
+const posts = (await getCollection('mentalSpace')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 ---
 
 <Retro
@@ -20,10 +24,22 @@ const other = projects.filter((p) => p.section === 'other');
 >
   <section id="me">
     <h2>👋 About me</h2>
+    <About />
   </section>
 
   <section id="mind">
     <h2>🧠 Mental space</h2>
+    <p>Thoughts, half-thoughts and things rattling around my head.</p>
+    <ul>
+      {
+        posts.map((p) => (
+          <li>
+            <a href={`/mental-space/${p.id}/`}>{p.data.title}</a> <small>({formatDate(p.data.date)})</small>
+            {p.data.placeholder && <>{' '}<span class="badge">📝 PLACEHOLDER</span></>}
+          </li>
+        ))
+      }
+    </ul>
   </section>
 
   <section id="wargames">
