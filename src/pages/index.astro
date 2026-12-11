@@ -1,16 +1,38 @@
 ---
+import { getCollection } from 'astro:content';
+import Retro from '../layouts/Retro.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+
+// Starred first, offline last, then by name.
+const projects = (await getCollection('projects'))
+  .map((e) => e.data)
+  .sort(
+    (a, b) =>
+      Number(b.star) - Number(a.star) || Number(a.offline) - Number(b.offline) || a.name.localeCompare(b.name),
+  );
+const wargames = projects.filter((p) => p.section === 'wargames');
+const other = projects.filter((p) => p.section === 'other');
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Retro
+  title="Ernesto's Corner of the Web"
+  description="Ernesto Jaramillo's personal homepage: who I am, what's on my mind, and the wargames and apps I build."
+>
+  <section id="me">
+    <h2>👋 About me</h2>
+  </section>
+
+  <section id="mind">
+    <h2>🧠 Mental space</h2>
+  </section>
+
+  <section id="wargames">
+    <h2>🎲 My wargames &amp; tabletop stuff</h2>
+    <ul class="projects">{wargames.map((p) => <ProjectCard project={p} />)}</ul>
+  </section>
+
+  <section id="other">
+    <h2>💾 Other stuff</h2>
+    <ul class="projects">{other.map((p) => <ProjectCard project={p} />)}</ul>
+  </section>
+</Retro>

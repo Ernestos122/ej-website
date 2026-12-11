@@ -1,0 +1,24 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  project: CollectionEntry<'projects'>['data'];
+}
+const { project: p } = Astro.props;
+const live = p.url && !p.offline;
+---
+
+<li class="project">
+  <h3>
+    {live ? <a href={p.url}>{p.name}</a> : <span>{p.name}</span>}
+    {p.star && <>{' '}<span class="star" title="a game I designed">★ my own game</span></>}
+  </h3>
+  <p>{p.blurb}</p>
+  {(!live || p.repo) && (
+    <p>
+      {p.offline && <span class="badge">🚧 offline</span>}
+      {!p.url && <span class="badge">not online yet</span>}
+      {p.repo && <>{!live && ' '}<a href={p.repo}>&lt;/&gt; view code</a></>}
+    </p>
+  )}
+</li>

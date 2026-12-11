@@ -1,0 +1,44 @@
+---
+import '../styles/retro.css';
+
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="banner" aria-hidden="true"><span>~*~*~ WELCOME 2 ERNESTO'S CORNER OF THE WEB ~*~*~</span></div>
+      <h1>✨ Ernesto's Corner of the Web ✨</h1>
+      <p class="tagline"><span class="blink">🚧</span> always under construction <span class="blink">🚧</span></p>
+    </header>
+    <div class="layout">
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="/">» Home</a></li>
+          <li><a href="/#me">» About me</a></li>
+          <li><a href="/#mind">» Mental space</a></li>
+          <li><a href="/#wargames">» Wargames</a></li>
+          <li><a href="/#other">» Other stuff</a></li>
+          <li><a href="https://my-own-cv-five.vercel.app">» CV ↗</a></li>
+        </ul>
+      </nav>
+      <main id="main"><slot /></main>
+    </div>
+    <footer>
+      <p>You are visitor <span class="counter">#000001</span> (counter broken since 1999)</p>
+      <p>🚧 Best viewed in Netscape Navigator 4.0 at 800×600 🚧</p>
+    </footer>
+  </body>
+</html>

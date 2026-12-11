@@ -1,0 +1,126 @@
+/* ~*~ 1999 called. It wants its homepage back. ~*~ */
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  color: #fff;
+  font: 18px/1.5 "Times New Roman", Times, serif;
+  /* tiled starfield, no images */
+  background-color: #000022;
+  background-image:
+    radial-gradient(1px 1px at 20px 30px, #fff, transparent),
+    radial-gradient(1px 1px at 120px 80px, #ffff99, transparent),
+    radial-gradient(2px 2px at 60px 140px, #fff, transparent),
+    radial-gradient(1px 1px at 170px 170px, #99ccff, transparent),
+    radial-gradient(1px 1px at 90px 10px, #fff, transparent),
+    radial-gradient(2px 2px at 150px 20px, #ffccff, transparent);
+  background-size: 200px 200px;
+}
+
+a { color: #66ccff; }
+a:visited { color: #ff99ff; }
+a:hover { color: #ffff00; }
+
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: .5rem; top: .5rem; z-index: 10; padding: .3em; background: #ffff00; color: #000; }
+
+/* scrolling banner (CSS, so reduced-motion can stop it) */
+.banner {
+  overflow: hidden;
+  white-space: nowrap;
+  padding: .3em 0;
+  background: #000080;
+  border-bottom: 3px ridge #c0c0c0;
+  color: #ffff00;
+  font: bold 1.4rem "Comic Sans MS", "Comic Neue", cursive;
+}
+.banner span { display: inline-block; padding-left: 100%; animation: scroll 18s linear infinite; }
+@keyframes scroll { to { transform: translateX(-100%); } }
+
+h1 {
+  margin: .3em 0 0;
+  text-align: center;
+  font: bold 2.4rem "Comic Sans MS", "Comic Neue", cursive;
+  background: linear-gradient(90deg, #f00, #f90, #ff0, #0f0, #0ff, #39f, #f0f, #f00);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: rainbow 4s linear infinite;
+}
+@keyframes rainbow { to { background-position: 200% center; } }
+.tagline { margin: 0; text-align: center; color: #ffff00; font-style: italic; }
+
+.blink { animation: blink 1s step-end infinite; }
+@keyframes blink { 50% { visibility: hidden; } }
+
+.layout {
+  display: grid;
+  grid-template-columns: 190px 1fr;
+  gap: 1rem;
+  max-width: 980px;
+  margin: 1rem auto;
+  padding: 0 .75rem;
+}
+main { min-width: 0; }
+
+nav ul { list-style: none; margin: 0; padding: 0; }
+nav a, nav a:visited {
+  display: block;
+  margin-bottom: .4rem;
+  padding: .2em .5em;
+  background: #c0c0c0;
+  color: #000;
+  border: 3px outset #fff;
+  font: bold 1rem "Comic Sans MS", "Comic Neue", cursive;
+  text-decoration: none;
+}
+nav a:hover { background: #ffff99; color: #000; }
+nav a:active { border-style: inset; }
+
+section {
+  margin-bottom: 1.25rem;
+  padding: .25rem 1rem 1rem;
+  background: rgba(0, 0, 40, .88);
+  border: 4px ridge #ff00ff;
+}
+h2 {
+  font: bold 1.6rem "Comic Sans MS", "Comic Neue", cursive;
+  color: #00ff00;
+  text-shadow: 2px 2px #ff00ff;
+  border-bottom: 2px dashed #ffff00;
+}
+
+.projects { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; }
+.project { padding: .5rem .75rem; background: #c0c0c0; color: #000; border: 3px outset #fff; }
+.project h3 { margin: 0; font: bold 1.15rem "Comic Sans MS", "Comic Neue", cursive; }
+.project a { color: #0000ee; }
+.project a:visited { color: #551a8b; }
+.project p { margin: .25rem 0 0; }
+.star { color: #cc0000; }
+.badge { padding: 0 .3em; background: #ffff00; color: #000; border: 2px dashed #000; font-size: .9rem; }
+
+footer { margin: 2rem auto; text-align: center; font-size: .95rem; }
+.counter {
+  display: inline-block;
+  padding: .1em .4em;
+  background: #000;
+  color: #00ff00;
+  border: 3px inset #808080;
+  font-family: "Courier New", monospace;
+  letter-spacing: .15em;
+}
+
+@media (max-width: 700px) {
+  .layout { grid-template-columns: 1fr; }
+  nav ul { display: flex; flex-wrap: wrap; gap: .4rem; }
+  nav a, nav a:visited { margin: 0; }
+  h1 { font-size: 1.7rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; }
+  .banner { text-align: center; }
+  .banner span { padding-left: 0; }
+}
