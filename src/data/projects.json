@@ -1,0 +1,85 @@
+[
+  {
+    "id": "null-signal",
+    "name": "Null Signal",
+    "section": "wargames",
+    "blurb": "My own free hard sci-fi / cyberpunk skirmish wargame: warband builder, interactive rulebook and a solo/co-op AI engine.",
+    "url": "https://null-signal-rose.vercel.app",
+    "repo": "https://github.com/Ernestos122/NullSignal",
+    "star": true
+  },
+  {
+    "id": "voidbreak",
+    "name": "Voidbreak",
+    "section": "wargames",
+    "blurb": "Placeholder: one line about Voidbreak.",
+    "url": "https://voidbreak.vercel.app"
+  },
+  {
+    "id": "pulp-alley-forge",
+    "name": "Pulp Alley Forge",
+    "section": "wargames",
+    "blurb": "League builder for Pulp Alley 2nd Edition: full rule enforcement, 136 abilities, print-ready roster cards.",
+    "url": "https://pulp-alley-league-builder.vercel.app",
+    "repo": "https://github.com/Ernestos122/pulp-alley-forge"
+  },
+  {
+    "id": "beamstrike-companion",
+    "name": "Beamstrike Companion",
+    "section": "wargames",
+    "blurb": "Offline-capable phone companion for the Beamstrike v1.22 miniatures wargame, made for the gaming table.",
+    "url": "https://beamstrike-companion.vercel.app",
+    "repo": "https://github.com/Ernestos122/Beamstrike-companion"
+  },
+  {
+    "id": "battlestations-companion",
+    "name": "Battlestations Companion",
+    "section": "wargames",
+    "blurb": "Game master companion app for Battlestations.",
+    "url": "https://battlestations-companion-app.vercel.app"
+  },
+  {
+    "id": "force-on-force",
+    "name": "Force on Force app",
+    "section": "wargames",
+    "blurb": "Placeholder: one line about the Force on Force app.",
+    "url": "https://forceonforceapp.vercel.app",
+    "offline": true
+  },
+  {
+    "id": "mothership-tools",
+    "name": "Mothership RPG tools",
+    "section": "wargames",
+    "blurb": "Tablet display and Warden console for running Mothership RPG sessions."
+  },
+  {
+    "id": "play-shelf-buddy",
+    "name": "play-shelf-buddy",
+    "section": "wargames",
+    "blurb": "Placeholder: one line about play-shelf-buddy."
+  },
+  {
+    "id": "nextjs-blog",
+    "name": "Next.js blog",
+    "section": "other",
+    "blurb": "A personal blog built with Next.js.",
+    "url": "https://nextjs-personal-blog-app-ej.vercel.app",
+    "repo": "https://github.com/Ernestos122/nextjs-personal-blog-app-ej"
+  },
+  {
+    "id": "nestjs-blog",
+    "name": "NestJS blog",
+    "section": "other",
+    "blurb": "A personal blog built with NestJS.",
+    "url": "https://nestjs-personal-blog-app-ej.vercel.app",
+    "repo": "https://github.com/Ernestos122/nestjs-personal-blog-app-ej",
+    "offline": true
+  },
+  {
+    "id": "cv",
+    "name": "CV",
+    "section": "other",
+    "blurb": "Where I've worked and what I've done.",
+    "url": "https://my-own-cv-five.vercel.app"
+  }
+]
