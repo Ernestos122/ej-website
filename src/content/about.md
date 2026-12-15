@@ -1,6 +1,6 @@
-**📝 PLACEHOLDER: replace with your own words.** The blanks below are prompts, not facts.
+**PLACEHOLDER: replace with your own words.** The blanks below are prompts, not facts.
 
-Hi, I'm Ernesto! 👋 By day I \_\_\_\_. By night I design wargames and build the apps to play them.
+Hi, I'm Ernesto! By day I \_\_\_\_. By night I design wargames and build the apps to play them.
 
 * **Things I love:** \_\_\_\_, \_\_\_\_, \_\_\_\_
 * **Currently obsessed with:** \_\_\_\_

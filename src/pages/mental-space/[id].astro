@@ -11,15 +11,15 @@ export async function getStaticPaths() {
 const { post } = Astro.props;
 const { Content } = await render(post);
 // Example posts say so in search results and link previews too, not only on the page.
-const mark = post.data.placeholder ? '📝 PLACEHOLDER: ' : '';
+const mark = post.data.placeholder ? 'PLACEHOLDER: ' : '';
 ---
 
 <Retro title={`${mark}${post.data.title} | Ernesto's Corner of the Web`} description={`${mark}${post.data.title}`}>
   <section>
-    <h2>🧠 {post.data.title}</h2>
+    <h2>{post.data.title}</h2>
     <p>
       <time datetime={post.data.date.toISOString().slice(0, 10)}>{formatDate(post.data.date)}</time>
-      {post.data.placeholder && <>{' '}<span class="badge">📝 PLACEHOLDER</span></>}
+      {post.data.placeholder && <>{' '}<span class="badge">PLACEHOLDER</span></>}
     </p>
     <Content />
     <p><a href="/#mind">« back to the mental space</a></p>

@@ -21,19 +21,19 @@ const posts = (await getCollection('mentalSpace')).sort((a, b) => b.data.date.va
   description="Ernesto Jaramillo's personal homepage: who I am, what's on my mind, and the wargames and apps I build."
 >
   <section id="me">
-    <h2>👋 About me</h2>
+    <h2>About me</h2>
     <About />
   </section>
 
   <section id="mind">
-    <h2>🧠 Mental space</h2>
+    <h2>Mental space</h2>
     <p>Thoughts, half-thoughts and things rattling around my head.</p>
     <ul>
       {
         posts.map((p) => (
           <li>
             <a href={`/mental-space/${p.id}/`}>{p.data.title}</a> <small>({formatDate(p.data.date)})</small>
-            {p.data.placeholder && <>{' '}<span class="badge">📝 PLACEHOLDER</span></>}
+            {p.data.placeholder && <>{' '}<span class="badge">PLACEHOLDER</span></>}
           </li>
         ))
       }
@@ -41,12 +41,12 @@ const posts = (await getCollection('mentalSpace')).sort((a, b) => b.data.date.va
   </section>
 
   <section id="wargames">
-    <h2>🎲 My wargames &amp; tabletop stuff</h2>
+    <h2>My wargames &amp; tabletop stuff</h2>
     <ul class="projects">{wargames.map((p) => <ProjectCard project={p} />)}</ul>
   </section>
 
   <section id="other">
-    <h2>💾 Other stuff</h2>
+    <h2>Other stuff</h2>
     <ul class="projects">{other.map((p) => <ProjectCard project={p} />)}</ul>
   </section>
 </Retro>

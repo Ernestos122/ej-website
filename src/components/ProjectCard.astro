@@ -16,7 +16,7 @@ const live = p.url && !p.offline;
   <p>{p.blurb}</p>
   {(!live || p.repo) && (
     <p>
-      {p.offline && <span class="badge">🚧 offline</span>}
+      {p.offline && <span class="badge">offline</span>}
       {!p.url && <span class="badge">not online yet</span>}
       {p.repo && <>{!live && ' '}<a href={p.repo}>&lt;/&gt; view code</a></>}
     </p>

@@ -32,7 +32,7 @@ Add one entry to `src/data/projects.json`:
 - `section`: `wargames` or `other`.
 - `url`: optional; leave it out if it isn't online yet. A malformed URL fails the build.
 - `repo`: only for public repos (a private one is a 404 for visitors).
-- `"offline": true`: shows "🚧 offline" and no link. `npm run check-links` tells you when it's back.
+- `"offline": true`: shows "offline" and no link. `npm run check-links` tells you when it's back.
 - `"star": true`: shows "★ my own game" and sorts it first.
 
 ## Write in the mental space

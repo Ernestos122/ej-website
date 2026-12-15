@@ -20,35 +20,40 @@
     "name": "Firebase Storm",
     "section": "wargames",
     "blurb": "Vietnam War platoon combat at 28mm, with helicopters, an army builder and solo rules.",
-    "url": "https://firebasestorm.vercel.app"
+    "url": "https://firebasestorm.vercel.app",
+    "star": true
   },
   {
     "id": "lrrp",
     "name": "Firebase Storm: LRRP",
     "section": "wargames",
     "blurb": "Vietnam special operations skirmish at 28mm, solo or co-op: six operatives and a mission.",
-    "url": "https://lrrp.vercel.app"
+    "url": "https://lrrp.vercel.app",
+    "star": true
   },
   {
     "id": "modern-tactics",
     "name": "Modern Tactics",
     "section": "wargames",
     "blurb": "21st-century squad combat at 28mm with vehicles and aircraft, a campaign and solo play.",
-    "url": "https://modern-tactics.vercel.app"
+    "url": "https://modern-tactics.vercel.app",
+    "star": true
   },
   {
     "id": "modern-tactics-specops",
     "name": "Modern Tactics: SpecOps",
     "section": "wargames",
     "blurb": "Special forces skirmish at 28mm, solo or co-op, with a campaign.",
-    "url": "https://modern-tactics-specops.vercel.app"
+    "url": "https://modern-tactics-specops.vercel.app",
+    "star": true
   },
   {
     "id": "nexus-strike",
     "name": "NexusStrike",
     "section": "wargames",
     "blurb": "Hard sci-fi combined arms at 6mm: infantry, armour, VTOLs and battlemechs.",
-    "url": "https://nexus-strike.vercel.app"
+    "url": "https://nexus-strike.vercel.app",
+    "star": true
   },
   {
     "id": "pulp-alley-forge",

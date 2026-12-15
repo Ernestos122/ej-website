@@ -50,13 +50,13 @@ test('unlinked projects show a status badge and their blurb', () => {
   for (const p of projects.filter((p) => !p.url || p.offline)) {
     const card = cardFor(p.name);
     assert.ok(card, `no card for ${p.name}`);
-    assert.ok(card.includes(p.url ? '🚧 offline' : 'not online yet'), `${p.name}: wrong or missing badge`);
+    assert.ok(card.includes(p.url ? '>offline<' : 'not online yet'), `${p.name}: wrong or missing badge`);
     assert.ok(card.includes(p.blurb.replaceAll("'", '&#39;')), `${p.name}: missing blurb`);
   }
 });
 
 test('in each section, linked projects come before unlinked ones', () => {
-  const linked = (c) => Boolean(projects.find((p) => c.includes(`>${p.name}<`)).url) && !c.includes('🚧 offline');
+  const linked = (c) => Boolean(projects.find((p) => c.includes(`>${p.name}<`)).url) && !c.includes('>offline<');
   for (const id of ['wargames', 'other']) {
     const sec = section(home(), id);
     const order = sec.split('<li class="project">').slice(1).map(linked);
@@ -138,7 +138,7 @@ test('placeholder posts are marked on the home list, on the page, and in title a
   for (const { id } of posts.filter((p) => p.placeholder)) {
     const page = read(`mental-space/${id}/index.html`);
     assert.ok(items.find((li) => li.includes(`/mental-space/${id}/`)).includes('PLACEHOLDER'), `${id}: home list`);
-    assert.ok(page.includes('class="badge">📝 PLACEHOLDER'), `${id}: page badge`);
+    assert.ok(page.includes('class="badge">PLACEHOLDER'), `${id}: page badge`);
     assert.match(page, /<title>[^<]*PLACEHOLDER/, `${id}: <title>`);
     assert.match(page, /property="og:title" content="[^"]*PLACEHOLDER/, `${id}: og:title`);
   }
@@ -162,6 +162,15 @@ test('og.png is a 1200x630 PNG', () => {
   assert.equal(png.subarray(1, 4).toString(), 'PNG');
   assert.equal(png.readUInt32BE(16), 1200);
   assert.equal(png.readUInt32BE(20), 630);
+});
+
+test('no emoji on any page or in the tab icon', () => {
+  const files = readdirSync(DIST, { recursive: true }).filter((f) => /\.(html|svg)$/.test(f));
+  assert.ok(files.length > 1);
+  for (const f of files) {
+    const found = read(f.replaceAll('\\', '/')).match(/[\p{Extended_Pictographic}\uFE0F]/gu) ?? [];
+    assert.deepEqual(found, [], f);
+  }
 });
 
 test('sitemap lists the home page', () => {
