@@ -10,10 +10,45 @@
   },
   {
     "id": "voidbreak",
-    "name": "Voidbreak",
+    "name": "Voidbreak Raids",
     "section": "wargames",
-    "blurb": "Placeholder: one line about Voidbreak.",
+    "blurb": "Sci-fi horror skirmish at 28mm, solo or co-op: survive and scavenge on a derelict space station. Co-written with Enrique Shieh.",
     "url": "https://voidbreak.vercel.app"
+  },
+  {
+    "id": "firebasestorm",
+    "name": "Firebase Storm",
+    "section": "wargames",
+    "blurb": "Vietnam War platoon combat at 28mm, with helicopters, an army builder and solo rules.",
+    "url": "https://firebasestorm.vercel.app"
+  },
+  {
+    "id": "lrrp",
+    "name": "Firebase Storm: LRRP",
+    "section": "wargames",
+    "blurb": "Vietnam special operations skirmish at 28mm, solo or co-op: six operatives and a mission.",
+    "url": "https://lrrp.vercel.app"
+  },
+  {
+    "id": "modern-tactics",
+    "name": "Modern Tactics",
+    "section": "wargames",
+    "blurb": "21st-century squad combat at 28mm with vehicles and aircraft, a campaign and solo play.",
+    "url": "https://modern-tactics.vercel.app"
+  },
+  {
+    "id": "modern-tactics-specops",
+    "name": "Modern Tactics: SpecOps",
+    "section": "wargames",
+    "blurb": "Special forces skirmish at 28mm, solo or co-op, with a campaign.",
+    "url": "https://modern-tactics-specops.vercel.app"
+  },
+  {
+    "id": "nexus-strike",
+    "name": "NexusStrike",
+    "section": "wargames",
+    "blurb": "Hard sci-fi combined arms at 6mm: infantry, armour, VTOLs and battlemechs.",
+    "url": "https://nexus-strike.vercel.app"
   },
   {
     "id": "pulp-alley-forge",
@@ -35,14 +70,14 @@
     "id": "battlestations-companion",
     "name": "Battlestations Companion",
     "section": "wargames",
-    "blurb": "Game master companion app for Battlestations.",
+    "blurb": "Game master companion for Battlestations: missions, ships, enemy crews, phases and dice in one place.",
     "url": "https://battlestations-companion-app.vercel.app"
   },
   {
     "id": "force-on-force",
     "name": "Force on Force app",
     "section": "wargames",
-    "blurb": "Placeholder: one line about the Force on Force app.",
+    "blurb": "Phone companion for the Force on Force wargame: quick-reference tables, scenario browser and generator, card decks.",
     "url": "https://forceonforceapp.vercel.app",
     "offline": true
   },
@@ -56,7 +91,7 @@
     "id": "play-shelf-buddy",
     "name": "play-shelf-buddy",
     "section": "wargames",
-    "blurb": "Placeholder: one line about play-shelf-buddy."
+    "blurb": "Board game library: browse the collection and book the next game night."
   },
   {
     "id": "nextjs-blog",
