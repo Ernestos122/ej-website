@@ -12,6 +12,7 @@ const projects = defineCollection({
     repo: z.url().optional(),
     offline: z.boolean().default(false),
     star: z.boolean().default(false),
+    hub: z.boolean().default(false),
   }),
 });
 

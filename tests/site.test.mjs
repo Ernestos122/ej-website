@@ -64,6 +64,11 @@ test('in each section, linked projects come before unlinked ones', () => {
   }
 });
 
+test('the hub that links to all the games comes first in the wargames list', () => {
+  const first = section(home(), 'wargames').split('<li class="project">')[1];
+  assert.ok(first.includes('href="https://voidbreak-q4a2.vercel.app"'), first.slice(0, 200));
+});
+
 // WCAG contrast ratio of two #rgb/#rrggbb colours.
 function contrast(a, b) {
   const lum = (hex) => {

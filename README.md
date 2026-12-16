@@ -34,6 +34,7 @@ Add one entry to `src/data/projects.json`:
 - `repo`: only for public repos (a private one is a 404 for visitors).
 - `"offline": true`: shows "offline" and no link. `npm run check-links` tells you when it's back.
 - `"star": true`: shows "★ my own game" and sorts it first.
+- `"hub": true`: puts it at the very top, above the starred ones.
 
 ## Write in the mental space
 

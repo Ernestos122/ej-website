@@ -5,11 +5,17 @@ import ProjectCard from '../components/ProjectCard.astro';
 import { Content as About } from '../content/about.md';
 import { formatDate } from '../dates';
 
-// Starred first, anything without a working link (offline or not online yet) last, then by name.
+// Hub page first, then starred, anything without a working link (offline or not online yet) last, then by name.
 const unlinked = (p: { url?: string; offline: boolean }) => Number(!p.url || p.offline);
 const projects = (await getCollection('projects'))
   .map((e) => e.data)
-  .sort((a, b) => Number(b.star) - Number(a.star) || unlinked(a) - unlinked(b) || a.name.localeCompare(b.name));
+  .sort(
+    (a, b) =>
+      Number(b.hub) - Number(a.hub) ||
+      Number(b.star) - Number(a.star) ||
+      unlinked(a) - unlinked(b) ||
+      a.name.localeCompare(b.name),
+  );
 const wargames = projects.filter((p) => p.section === 'wargames');
 const other = projects.filter((p) => p.section === 'other');
 
